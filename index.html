@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo App</title>
+    <link rel="stylesheet" href="style.css" />
+    <script
+      src="https://kit.fontawesome.com/3f0e3d090c.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <header>
+      <div class="head">
+        <h1>Tasks</h1>
+        <p id="date"></p>
+      </div>
+    </header>
+
+    <div class="todoinput">
+      <input type="text" id="taskinput" placeholder="Add Task" />
+      <button id="addtask">
+        <i class="fas fa-circle-plus"></i>
+      </button>
+    </div>
+
+    <div class="filters">
+      <span class="filter active" data-filter="all">All</span>
+      <span class="filter" data-filter="active">Active</span>
+      <span class="filter" data-filter="completed">Completed</span>
+    </div>
+
+    <div class="todolistcontainer">
+      <ul id="todolist"></ul>
+    </div>
+
+    <div class="empty-state hidden">
+      <i class="fas fa-list"></i>
+      <p>No tasks yet</p>
+    </div>
+
+    <footer>
+      <p id="itemsleft">0 items left</p>
+      <button id="clear-completed">Clear completed</button>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
