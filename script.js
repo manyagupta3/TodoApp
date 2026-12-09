@@ -3,7 +3,7 @@ const addtaskBtn = document.getElementById("addtask");
 const taskList = document.getElementById("todolist");
 const itemsLeft = document.getElementById("itemsleft");
 const clearCompletedBtn = document.getElementById("clear-completed");
-const Date = document.getElementById("date");
+const dateElement = document.getElementById("date");
 const emptyState = document.querySelector(".empty-state");
 const filters = document.querySelectorAll(".filters");
 
@@ -11,6 +11,8 @@ let todos = [];
 let currentFilter = "all";
 window.addEventListener("DOMContentLoaded", () => {
   loadTodos();
+  updateItemsCount();
+  setDate();
 });
 function loadTodos() {
   const savedTodos = localStorage.getItem("todos");
@@ -124,11 +126,41 @@ function renderTodos() {
 }
 
 function removeTodo(id) {
-  todos = todo.filter((todo) => todo.id !== id);
+  todos = todos.filter((todo) => todo.id !== id);
+  saveTodos();
+  renderTodos();
 }
 
 clearCompletedBtn.addEventListener("click", () => {
   clearCompleted();
 });
 
-function clearCompleted() {}
+function clearCompleted() {
+  todos = todos.filter((todo) => !todos.completed);
+  saveTodos();
+  renderTodos();
+}
+filters.forEach((filter) => {
+  filter.addEventListener("click", () => {
+    setActiveFilter(filter.getAttribute("data-filter"));
+  });
+});
+
+function setActiveFilter(filter) {
+  currentFilter = filter;
+
+  filters.forEach((filter) => {
+    if (filter.getAttribute("data-filter") === filter) {
+      filter.classList.add("active");
+    } else {
+      itemsLeft.classList.remove("active");
+    }
+  });
+  renderTodos();
+}
+
+function setDate() {
+  const options = { weekday: "short", month: "short", day: "numeric" };
+  const today = new Date();
+  dateElement.textContent = today.toLocaleDateString("en-US", options);
+}
