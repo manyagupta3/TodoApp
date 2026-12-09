@@ -5,7 +5,7 @@ const itemsLeft = document.getElementById("itemsleft");
 const clearCompletedBtn = document.getElementById("clear-completed");
 const dateElement = document.getElementById("date");
 const emptyState = document.querySelector(".empty-state");
-const filters = document.querySelectorAll(".filters");
+const filters = document.querySelectorAll(".filter");
 
 let todos = [];
 let currentFilter = "all";
@@ -26,18 +26,18 @@ addtaskBtn.addEventListener("click", () => {
   if (taskInput.value.trim() === "") {
     taskInput.focus();
   } else {
-    addInput();
+    addInput(taskInput.value);
   }
 });
 
 taskInput.addEventListener("keydown", (e) => {
   if (e.key === "Enter") {
     e.preventDefault();
-    addInput();
+    addInput(taskInput.value);
   }
 });
 
-function addInput() {
+function addInput(text) {
   const value = taskInput.value.trim();
   if (value === "") return;
 
@@ -84,7 +84,7 @@ function filterTodos(filter) {
 }
 
 function renderTodos() {
-  todosList.innerHTML = "";
+  taskList.innerHTML = "";
 
   const filteredTodos = filterTodos(currentFilter);
 
@@ -98,8 +98,7 @@ function renderTodos() {
 
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
-    checkbox.capture;
-    classList.add("todo-checkbox");
+    checkbox.classList.add("todo-checkbox");
     checkbox.checked = todo.completed;
     checkbox.addEventListener("change", () => toggleTodo(todo.id));
 
@@ -121,7 +120,7 @@ function renderTodos() {
     todoItem.appendChild(checkboxContainer);
     todoItem.appendChild(todoText);
     todoItem.appendChild(deleteBtn);
-    todoList.appendChild(todoItem);
+    taskList.appendChild(todoItem);
   });
 }
 
@@ -131,12 +130,22 @@ function removeTodo(id) {
   renderTodos();
 }
 
+function toggleTodo(id) {
+  todos = todos.map((todo) => {
+    if (todo.id === id) {
+      return { ...todo, completed: !todo.completed };
+    }
+    return todo;
+  });
+  saveTodos();
+  renderTodos();
+}
 clearCompletedBtn.addEventListener("click", () => {
   clearCompleted();
 });
 
 function clearCompleted() {
-  todos = todos.filter((todo) => !todos.completed);
+  todos = todos.filter((todo) => !todo.completed);
   saveTodos();
   renderTodos();
 }
@@ -149,11 +158,11 @@ filters.forEach((filter) => {
 function setActiveFilter(filter) {
   currentFilter = filter;
 
-  filters.forEach((filter) => {
-    if (filter.getAttribute("data-filter") === filter) {
-      filter.classList.add("active");
+  filters.forEach((item) => {
+    if (item.getAttribute("data-filter") === filter) {
+      item.classList.add("active");
     } else {
-      itemsLeft.classList.remove("active");
+      item.classList.remove("active");
     }
   });
   renderTodos();
@@ -164,3 +173,18 @@ function setDate() {
   const today = new Date();
   dateElement.textContent = today.toLocaleDateString("en-US", options);
 }
+
+taskList.addEventListener("click", (event) => {
+  const todoItem = event.target.closest(".todo-item");
+
+  if (!todoItem) return;
+  if (
+    event.target.closest(".delete-btn") ||
+    event.target.closest(".checkbox-container")
+  ) {
+    return;
+  }
+  const checkbox = todoItem.querySelector(".todo-checkbox");
+  checkbox.checked = !checkbox.checked;
+  checkbox.dispatchEvent(new Event("change", { bubbles: true }));
+});

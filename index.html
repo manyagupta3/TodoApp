@@ -4,46 +4,50 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Todo App</title>
-    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css?family=Plus+Jakarta+Sans:200,300,regular,500,600,700,800,200italic,300italic,italic,500italic,600italic,700italic,800italic"
+      rel="stylesheet"
+    />
     <script
       src="https://kit.fontawesome.com/3f0e3d090c.js"
       crossorigin="anonymous"
     ></script>
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <header>
-      <div class="head">
+    <div class="todo-container">
+      <header>
         <h1>Tasks</h1>
         <p id="date"></p>
+      </header>
+
+      <div class="todoinput">
+        <input type="text" id="taskinput" placeholder="Add Task" />
+        <button id="addtask">
+          <i class="fas fa-plus"></i>
+        </button>
       </div>
-    </header>
 
-    <div class="todoinput">
-      <input type="text" id="taskinput" placeholder="Add Task" />
-      <button id="addtask">
-        <i class="fas fa-circle-plus"></i>
-      </button>
+      <div class="filters">
+        <span class="filter active" data-filter="all">All</span>
+        <span class="filter" data-filter="active">Active</span>
+        <span class="filter" data-filter="completed">Completed</span>
+      </div>
+
+      <div class="todolistcontainer">
+        <ul id="todolist"></ul>
+
+        <div class="empty-state hidden">
+          <i class="fas fa-list"></i>
+          <p>No tasks yet</p>
+        </div>
+      </div>
+
+      <footer>
+        <p id="itemsleft">0 items left</p>
+        <button id="clear-completed">Clear completed</button>
+      </footer>
     </div>
-
-    <div class="filters">
-      <span class="filter active" data-filter="all">All</span>
-      <span class="filter" data-filter="active">Active</span>
-      <span class="filter" data-filter="completed">Completed</span>
-    </div>
-
-    <div class="todolistcontainer">
-      <ul id="todolist"></ul>
-    </div>
-
-    <div class="empty-state hidden">
-      <i class="fas fa-list"></i>
-      <p>No tasks yet</p>
-    </div>
-
-    <footer>
-      <p id="itemsleft">0 items left</p>
-      <button id="clear-completed">Clear completed</button>
-    </footer>
 
     <script src="script.js"></script>
   </body>
