@@ -1,0 +1,275 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --gray: #94a3b8;
+  --black: #1e293b;
+  --lightgray: #e2e8f0;
+  --pink: #f7afd3;
+  --darkpink: #ec4899;
+}
+
+body {
+  font-family: "plus jakarta sans", "sans serif";
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    #f7afd3 0%,
+    #f1d7b8 25%,
+    #ddf5ccea 50%,
+    #d2bafe 100%
+  );
+  color: #1e293b;
+  padding: 60px;
+}
+
+.todo-container {
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+  border-radius: 16px;
+  padding: 20px 24px;
+  overflow: hidden;
+  max-width: 1000px;
+  min-height: 700px;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  padding: 14px;
+}
+
+header h1 {
+  font-size: 2.2rem;
+  margin-bottom: 5px;
+}
+
+header p {
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+.todoinput {
+  padding: 12px;
+  display: flex;
+  gap: 10px;
+  border: transparent;
+  border-radius: 12px;
+}
+
+.todoinput input {
+  flex: 1;
+  border: 1px solid #e5e7eb;
+  background-color: #ffffff;
+  padding: 16px 14px;
+  font-size: 1rem;
+  transition: all 0.2s;
+
+  border-radius: 12px;
+}
+
+.todoinput input::placeholder {
+  color: #94a3b8;
+  font-family: "plus jakarta sans";
+  letter-spacing: 0.2px;
+  word-spacing: 3px;
+}
+
+.todoinput input:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #f7afd3;
+  box-shadow: 0 0 0 4px rgba(210, 186, 254, 0.35);
+}
+
+.todoinput button {
+  background-color: #ffffff;
+  color: var(--darkpink);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 17px;
+  border-radius: 100px;
+  border: 1px solid #e2e8f0;
+}
+
+#addtask i,
+#addtask svg {
+  font-size: 18px;
+  width: 15px;
+  height: 18px;
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+.todoinput button:hover {
+  transform: translateY(-2px);
+}
+.todoinput button:active {
+  transform: translateY(0px);
+}
+
+.filters {
+  display: flex;
+  gap: 30px;
+  padding: 15px 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  margin: 9px;
+}
+
+.filter {
+  padding: 5px 3px;
+  cursor: pointer;
+  color: var(--black);
+  transition: all 0.2s;
+}
+
+.filter:hover {
+  color: var(--pink);
+}
+
+.filter.active {
+  color: var(--darkpink);
+  border-bottom: 2px solid var(--darkpink);
+  font-weight: 500;
+}
+
+.todolistcontainer {
+  padding: 15px 0;
+  max-height: 300px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+}
+
+#todoslist {
+  list-style-type: none;
+}
+
+.todo-item {
+  padding: 12px 15px;
+  display: flex;
+  align-items: center;
+  transition: background-color 0.2s;
+  cursor: pointer;
+  user-select: none;
+}
+
+.todo-item:hover {
+  background-color: rgba(247, 175, 211, 0.18);
+  border-color: #f7afd3;
+  border-radius: 25px;
+}
+
+.checkbox-container {
+  margin-right: 15px;
+}
+
+.todo-checkbox {
+  opacity: 0;
+  position: absolute;
+}
+
+.checkmark {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #e5e7eb;
+  border-radius: 100px;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.todo-checkbox:checked + .checkmark {
+  background-color: #ddf5ccea;
+  border-color: green;
+}
+
+.todo-item-text {
+  flex: 1;
+  font-size: 1rem;
+  transition: all 0.2s;
+  margin-bottom: 5px;
+}
+
+.todo-item.completed .todo-item-text {
+  text-decoration: line-through solid green 2px;
+  color: #94a3b8;
+}
+
+.delete-btn {
+  border: none;
+  opacity: 0;
+  background: none;
+  color: brown;
+  font-size: 16px;
+
+  cursor: pointer;
+}
+
+.todo-item:hover .delete-btn {
+  opacity: 1;
+}
+.delete-btn:hover {
+  transform: translateY(-2px);
+}
+.delete-btn:active {
+  transform: translateY(0px);
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: 40px 0px;
+  color: #94a3b8;
+  font-size: 1rem;
+}
+
+.empty-state svg {
+  font-size: 40px;
+  margin-bottom: 10px;
+  opacity: 0.7;
+}
+
+.hidden {
+  display: none;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 16px;
+  border: 1px solid #e5e7eb;
+  font-size: 14px;
+  border-radius: 12px;
+  margin-top: auto;
+}
+
+footer button {
+  padding: 4px;
+  border: none;
+  background: none;
+  color: #ec4899;
+  cursor: pointer;
+}
+footer button:hover {
+  text-decoration: underline;
+}
